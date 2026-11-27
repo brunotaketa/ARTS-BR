@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Arts – Estúdio de Ilustração Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0f1015;
+      color: #e2e2e6;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .animated-bg {
+      background: linear-gradient(-45deg, #0f1015, #1a1b2e, #16213e, #1f1635);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      animation: float 10s infinite ease-in-out alternate;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -40px) scale(1.1); }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .csp-panel {
+      background-color: rgba(34, 34, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid #363644;
+    }
+
+    .csp-header {
+      background-color: rgba(26, 26, 33, 0.95);
+      border-bottom: 1px solid #363644;
+    }
+
+    .csp-btn {
+      transition: all 0.15s ease;
+    }
+
+    .csp-btn:hover {
+      background-color: #383846;
+      transform: translateY(-1px);
+    }
+
+    .csp-btn.active {
+      background-color: #4a6cf7;
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(74, 108, 247, 0.4);
+    }
+
+    .checkerboard {
+      background-color: #ffffff;
+      background-image: 
+        linear-gradient(45deg, #e5e5e5 25%, transparent 25%), 
+        linear-gradient(-45deg, #e5e5e5 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #e5e5e5 75%), 
+        linear-gradient(-45deg, transparent 75%, #e5e5e5 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: #1a1a22;
+      height: 6px;
+      border-radius: 3px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #4a6cf7;
+      cursor: pointer;
+    }
+
+    #drawCanvas {
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col animated-bg">
+
+  <!-- TELA DE LOGIN -->
+  <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 animated-bg" style="touch-action: manipulation;">
+    <div class="orb w-72 h-72 bg-indigo-600 top-10 left-10"></div>
+    <div class="orb w-80 h-80 bg-purple-600 bottom-10 right-10" style="animation-delay: -5s;"></div>
+
+    <div class="csp-panel w-full max-w-md rounded-2xl p-8 shadow-2xl relative z-10 fade-in-up text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg">
+        <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+        </svg>
+      </div>
+
+      <h1 class="text-2xl font-bold text-white tracking-tight">Arts</h1>
+      <p class="text-sm text-gray-400 mt-1 mb-7">Entre para sincronizar seus pincéis e projetos na nuvem</p>
+
+      <div class="space-y-3">
+        <button type="button" id="btnGoogle" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-gray-100 text-gray-900 font-semibold text-sm flex items-center justify-center gap-3 transition transform active:scale-95 shadow-md cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          Continuar com Google
+        </button>
+
+        <button type="button" id="btnApple" class="w-full py-3 px-4 rounded-xl bg-black hover:bg-neutral-900 text-white border border-neutral-700 font-semibold text-sm flex items-center justify-center gap-3 transition transform active:scale-95 shadow-md cursor-pointer">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+          </svg>
+          Continuar com Apple
+        </button>
+      </div>
+
+      <div class="my-5 flex items-center gap-3">
+        <div class="h-px bg-gray-700 flex-1"></div>
+        <span class="text-xs text-gray-500 uppercase">ou</span>
+        <div class="h-px bg-gray-700 flex-1"></div>
+      </div>
+
+      <button type="button" id="btnGuest" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-sm text-indigo-300 hover:text-white font-semibold transition cursor-pointer">
+        Entrar direto para desenhar →
+      </button>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="csp-header h-12 px-3 flex items-center justify-between text-xs z-20">
+    <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 font-bold text-indigo-400 mr-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
+        ARTS
+      </div>
+
+      <button type="button" onclick="openNewModal()" class="csp-btn px-2.5 py-1.5 rounded bg-[#2d2d39] text-white font-medium flex items-center gap-1">
+        <span>+</span> Novo
+      </button>
+
+      <label class="csp-btn px-2.5 py-1.5 rounded bg-[#2d2d39] text-gray-200 cursor-pointer flex items-center gap-1">
+        Importar
+        <input type="file" id="importInput" accept="image/*" class="hidden" onchange="importImage(event)" />
+      </label>
+
+      <button type="button" onclick="exportCanvas()" class="csp-btn px-2.5 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white font-medium">
+        Exportar PNG
+      </button>
+    </div>
+
+    <!-- Controles Centrais (Desfazer / Refazer / Limpar) -->
+    <div class="flex items-center gap-1.5">
+      <button type="button" onclick="undo()" title="Desfazer" class="csp-btn p-1.5 rounded bg-[#2d2d39] text-gray-200">↶</button>
+      <button type="button" onclick="redo()" title="Refazer" class="csp-btn p-1.5 rounded bg-[#2d2d39] text-gray-200">↷</button>
+      <button type="button" onclick="clearCanvas()" title="Limpar Tela" class="csp-btn px-2 py-1.5 rounded bg-[#2d2d39] text-red-400">Limpar</button>
+    </div>
+
+    <!-- Perfil do Usuário -->
+  
